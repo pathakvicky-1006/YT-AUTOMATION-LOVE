@@ -1,1 +1,60 @@
+name: shorts-agent
 
+on:
+  schedule:
+    - cron: "30 0 * * *"   # daily new video, 06:00 India time
+    - cron: "15 */2 * * *" # every 2 hours: check approval, publish, learn
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "run --new | tick | plan | approve | status"
+        default: "run --new"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-agent
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg and edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install --quiet edge-tts
+      - name: Run agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_COMMAND: ${{ github.event.inputs.command }}
+        run: |
+          if [ -n "$INPUT_COMMAND" ]; then CMD="$INPUT_COMMAND"
+          elif [ "$SCHEDULE" = "30 0 * * *" ]; then CMD="run --new"
+          else CMD="tick"; fi
+          echo "Running: node agent.mjs $CMD"
+          node agent.mjs $CMD
+      - name: Save agent data (topics, state, lessons)
+        if: always()
+        run: |
+          git config user.name "shorts-agent"
+          git config user.email "shorts-agent@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "agent data $(date -u +%F-%H%M)"
+          git pull --rebase -q || true
+          git push
