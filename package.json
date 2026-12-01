@@ -1,0 +1,8 @@
+{
+  "name": "shorts-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "run": "node agent.mjs run", "status": "node agent.mjs status" }
+}

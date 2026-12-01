@@ -1,0 +1,42 @@
+{
+  "channel": "MyHorrorChannel",
+  "niche": "POV horror: the viewer is placed inside a creepy situation and asked \"what would you do if you were there?\"",
+  "audience": "horror fans 16-35 who love interactive, immersive POV scares and debating in comments",
+  "language": "English",
+  "research": {
+    "searches": [
+      "pov horror what would you do",
+      "pov you are alone and you hear",
+      "scary situation what would you do",
+      "pov creepy horror shorts",
+      "would you survive horror scenario"
+    ],
+    "maxAgeDays": 90,
+    "perSearch": 15,
+    "topN": 8
+  },
+  "script": {
+    "minWords": 120,
+    "maxWords": 170,
+    "maxRewrites": 2,
+    "tone": "immersive second-person POV (\"You are...\", \"You hear...\"). Present tense, slow dread, short sentences, sensory details (sounds, cold, dark). Put the viewer in a believable creepy spot, escalate in small beats, then stop at a frightening decision. No gore, no real named people.",
+    "factCheck": false
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "background": "0x0a0a0f",
+    "textColor": "0xe8e8e8",
+    "fontFile": "",
+    "ttsCommand": "edge-tts",
+    "voice": "en-US-GuyNeural"
+  },
+  "publish": {
+    "postTime": "18:00",
+    "startDate": "",
+    "madeForKids": false,
+    "requireApproval": true
+  },
+  "model": "gemini-2.5-flash",
+  "provider": "gemini"
+}
