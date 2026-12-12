@@ -1,0 +1,9 @@
+{
+  "id": "2026-12-12-h4on",
+  "date": "2026-12-12",
+  "done": [],
+  "log": [
+    "14:57:42 research FAILED: YT_API_KEY missing in .env (needed for research)."
+  ],
+  "approved": false
+}
